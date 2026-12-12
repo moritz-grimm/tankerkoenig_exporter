@@ -113,14 +113,14 @@ changelog:
 
 milestones:
   - repo:
-      owner: lukasmalkmus
+      owner: moritz-grimm
       name: tankerkoenig_exporter
     close: true
     fail_on_error: false
 
 release:
   github:
-    owner: lukasmalkmus
+    owner: moritz-grimm
     name: tankerkoenig_exporter
   prerelease: auto
   name_template: Tankerkoenig API Exporter v{{ .Version }}
@@ -130,12 +130,9 @@ dockers_v2:
     ids:
       - docker
     images:
-      - ghcr.io/lukasmalkmus/tankerkoenig_exporter
+      - ghcr.io/moritz-grimm/tankerkoenig_exporter
     tags:
-      - "{{ .Major }}"
-      - "{{ .Major }}.{{ .Minor }}"
-      - "{{ .Major }}.{{ .Minor }}.{{ .Patch }}"
-      - "latest"
+      - "{{ .Version }}"
     platforms:
       - linux/amd64
       - linux/arm64
@@ -147,7 +144,7 @@ dockers_v2:
       org.opencontainers.image.title: "{{ .ProjectName }}"
       org.opencontainers.image.description: "{{ .ProjectName }}"
       org.opencontainers.image.url: "https://github.com/lukasmalkmus/tankerkoenig_exporter"
-      org.opencontainers.image.source: "https://github.com/lukasmalkmus/tankerkoenig_exporter"
+      org.opencontainers.image.source: "https://github.com/moritz-grimm/tankerkoenig_exporter"
       org.opencontainers.image.documentation: "https://github.com/lukasmalkmus/tankerkoenig_exporter"
       org.opencontainers.image.licenses: "Apache 2.0"
       org.opencontainers.image.author: "Lukas Malkmus <mail@lukasmalkmus.com>"
@@ -157,7 +154,7 @@ dockers_v2:
       org.opencontainers.image.vendor: "Lukas Malkmus"
   - id: amd64
     # A snapshot already builds per-platform tags from the multiarch entry.
-    disable: "{{ .IsSnapshot }}"
+    disable: true
     ids:
       - docker
     images:
@@ -174,7 +171,7 @@ dockers_v2:
       - --provenance=false
     labels: *labels
   - id: arm64
-    disable: "{{ .IsSnapshot }}"
+    disable: true
     ids:
       - docker
     images:
